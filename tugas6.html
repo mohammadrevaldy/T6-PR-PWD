@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show/Hide Password jQuery</title>
+  <!-- Tambahkan jQuery dari CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+    }
+    input[type="password"], input[type="text"] {
+      padding: 8px;
+      width: 200px;
+      margin-bottom: 10px;
+    }
+    button, label {
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h3> Show / Hide Password (jQuery)</h3>
+
+  <label for="password">Password:</label><br>
+  <input type="password" id="password"><br>
+
+  <!-- Checkbox Toggle -->
+  <input type="checkbox" id="showPassCheckbox"> Show Password<br><br>
+
+  <!-- Button Toggle -->
+  <button id="toggleBtn">Show Password</button>
+
+  <script>
+    $(document).ready(function() {
+      //  Toggle dengan Checkbox
+      $("#showPassCheckbox").on("change", function() {
+        if ($(this).is(":checked")) {
+          $("#password").attr("type", "text");
+        } else {
+          $("#password").attr("type", "password");
+        }
+      });
+
+      //  Toggle dengan Button
+      $("#toggleBtn").on("click", function() {
+        let passInput = $("#password");
+        let type = passInput.attr("type");
+
+        if (type === "password") {
+          passInput.attr("type", "text");
+          $(this).text("Hide Password");
+        } else {
+          passInput.attr("type", "password");
+          $(this).text("Show Password");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
